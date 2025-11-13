@@ -1,0 +1,8 @@
+.sidebar {
+  position: fixed;       /* Sidebar siempre visible */
+  top: 0;
+  left: 0;
+  height: 100vh;         /* Ocupa toda la altura */
+  overflow-y: auto;      /* Scroll independiente si hay muchas categorías */
+  z-index: 1000;         /* Se mantiene por encima del contenido */
+}

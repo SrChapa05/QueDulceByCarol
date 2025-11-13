@@ -1,0 +1,36 @@
+<!-- templates/principal/inicio.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Contenedor claro detrás de las tarjetas -->
+<div class="p-4 rounded" style="background-color: #f5f0e6;">
+    <div class="text-center mb-4 p-3 rounded"
+    style="background-color: #2c2c2c; border-left: 5px solid #d4af37; border-right: 5px solid #d4af37;">
+    <h2 class="fw-bold" style="color: #d4af37;">
+        Productos destacados
+    </h2>
+</div>
+    <div class="row">
+        {% for producto in productos %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow" style="background-color: #1c1c1c; border: 1px solid #d4af37; border-radius: 10px;">
+                <img src="{{ producto.imagen.url }}" class="card-img-top rounded-top" alt="{{ producto.nombre }}">
+                <div class="card-body text-light">
+                    <h5 class="card-title fw-bold" style="color: #d4af37;">{{ producto.nombre }}</h5>
+                    <p class="card-text mb-1"><strong>Precio:</strong> ${{ producto.precio }}</p>
+                    <p class="card-text mb-2">
+                        {% for cat in producto.categorias.all %}
+                        <span class="badge bg-warning text-dark me-1">{{ cat.nombre }}</span>
+                        {% endfor %}
+                    </p>
+                    <a href="{% url 'producto_detalle' producto.pk %}" class="btn btn-outline-warning btn-sm w-100">
+                        Ver más
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

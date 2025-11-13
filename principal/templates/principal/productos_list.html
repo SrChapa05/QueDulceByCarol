@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2 class="mb-4" style="color: #d4af37;">Catálogo de productos</h2>
+  <div class="row">
+    {% for producto in productos %}
+      <div class="col-md-4 mb-4">
+        <div class="card shadow" style="background-color: #1c1c1c; border: 1px solid #d4af37; border-radius: 10px;">
+          <img src="{{ producto.imagen.url }}" class="card-img-top rounded-top" alt="{{ producto.nombre }}">
+          <div class="card-body text-light">
+            <h5 class="card-title fw-bold" style="color: #d4af37;">{{ producto.nombre }}</h5>
+            <p class="card-text">${{ producto.precio }}</p>
+            <a href="{% url 'producto_detalle' producto.pk %}" class="btn btn-outline-warning btn-sm w-100 mb-2">Ver más</a>
+
+            <!-- Botones de administración -->
+            {% if user.is_authenticated and user.is_superuser %}
+              <div class="d-flex justify-content-between">
+                <a href="{% url 'producto_editar' producto.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a href="{% url 'producto_eliminar' producto.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-light">No se encontraron productos.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

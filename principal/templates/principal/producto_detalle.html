@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row align-items-center p-4 rounded shadow" style="background-color: #f5f0e6; color: #1c1c1c;">
+
+        <!-- Imagen del producto -->
+        <div class="col-md-6 text-center">
+            <img src="{{ producto.imagen.url }}" class="img-fluid rounded shadow-lg" alt="{{ producto.nombre }}"
+                style="max-height: 400px; object-fit: cover;">
+        </div>
+
+        <!-- Información del producto -->
+        <div class="col-md-6">
+            <h2 class="fw-bold mb-3" style="color: #d4af37; ">
+                {{ producto.nombre }}
+            </h2>
+
+            <p class="fs-5 mb-2"><strong>Precio:</strong> ${{ producto.precio }}</p>
+            <p class="fs-6 mb-2"><strong>Porciones:</strong> {{ producto.porciones }}</p>
+
+            <p class="mb-3"><strong>Categorías:</strong><br>
+                {% for cat in producto.categorias.all %}
+                <span class="badge bg-warning text-dark me-1">{{ cat.nombre }}</span>
+                {% endfor %}
+            </p>
+
+            <p class="mb-3"><strong>Ingredientes:</strong><br> {{ producto.ingredientes }}</p>
+            <p class="mb-3"><strong>Descripción:</strong><br> {{ producto.descripcion }}</p>
+
+            <!-- <a href="{% url 'productos_list' %}" class="btn btn-outline-dark mt-3"
+                style="border-color: #d4af37; color: #d4af37;">
+                ← Volver al catálogo
+            </a> -->
+        </div>
+    </div>
+</div>
+{% endblock %}

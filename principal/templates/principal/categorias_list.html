@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2 style="color:#d4af37;">Gestionar categorías</h2>
+    <a href="{% url 'categoria_crear' %}" class="btn btn-outline-warning mb-3">➕ Nueva categoría</a>
+    <ul class="list-group">
+        {% for categoria in categorias %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ categoria.nombre }}
+            <div>
+                <a href="{% url 'categoria_editar' categoria.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a href="{% url 'categoria_eliminar' categoria.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            </div>
+        </li>
+        {% empty %}
+        <li class="list-group-item">No hay categorías registradas.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
